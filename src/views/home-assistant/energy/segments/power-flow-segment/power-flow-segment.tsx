@@ -32,26 +32,29 @@ const HOME: PowerFlowNode = {
           color: "pink",
           children: [
             {
-              title: "PC Group",
-              entity: "sensor.pc_group_nas_wr01b_power",
+              title: "PC",
+              entity: "sensor.pc_nas_wr01b_power",
               color: "green",
-              children: [
-                {
-                  title: "PC",
-                  entity: "sensor.pc_nas_wr01b_power",
-                  color: "teal",
-                },
-                {
-                  title: "Left Monitor",
-                  entity: "sensor.monitor_left_nas_wr01b_power",
-                  color: "blue",
-                },
-                {
-                  title: "Central Monitor",
-                  entity: "sensor.monitor_sentral_nas_wr01b_power",
-                  color: "purple",
-                },
-              ],
+            },
+            {
+              title: "Central Monitor",
+              entity: "sensor.monitor_sentral_nas_wr01b_power",
+              color: "purple",
+            },
+            {
+              title: "Right Monitor",
+              entity: "sensor.monitor_right_nas_wr01b_power",
+              color: "blue",
+            },
+            {
+              title: "PC Speakers",
+              entity: "sensor.pc_speakers_nas_wr01b_power",
+              color: "yellow",
+            },
+            {
+              title: "PC Microphone",
+              entity: "sensor.pc_microphone_nas_wr01b_power",
+              color: "pink",
             },
             {
               title: "Orion",
@@ -81,8 +84,8 @@ const HOME: PowerFlowNode = {
           ],
         },
         {
-          title: "Right Monitor",
-          entity: "sensor.monitor_right_nas_wr01b_power",
+          title: "Left Monitor",
+          entity: "sensor.monitor_left_nas_wr01b_power",
           color: "teal",
         },
         {
