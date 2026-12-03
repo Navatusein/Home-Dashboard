@@ -6,9 +6,8 @@ export default function MonitorsSegment() {
   return (
     <Flex gap="xs" vertical>
       <SegmentHeader icon={mdiMonitorMultiple} title="Monitors" iconColor="blue"/>
-      <Grid columns={3} gap="xs">
+      <Grid columns={2} gap="xs">
         <SwitchCard
-          tall
           title="Left"
           icon={mdiMonitor}
           entity="switch.monitor_left_nas_wr01b"
@@ -16,21 +15,21 @@ export default function MonitorsSegment() {
           color="teal"
         />
         <SwitchCard
-          tall
-          title="Central"
-          icon={mdiMonitor}
-          entity="switch.monitor_sentral_nas_wr01b"
-          powerEntity="sensor.monitor_sentral_nas_wr01b_power"
-          color="teal"
-        />
-        <SwitchCard
-          tall
           title="Right"
           icon={mdiMonitor}
           entity="switch.monitor_right_nas_wr01b"
           powerEntity="sensor.monitor_right_nas_wr01b_power"
           color="teal"
         />
+        <Grid.Element colSpan={2}>
+          <SwitchCard
+            title="Central"
+            icon={mdiMonitor}
+            entity="switch.monitor_sentral_nas_wr01b"
+            powerEntity="sensor.monitor_sentral_nas_wr01b_power"
+            color="teal"
+          />
+        </Grid.Element>
       </Grid>
     </Flex>
   )
