@@ -11,3 +11,4 @@ export type EntityNameCover = `cover.${string}`;
 export type EntityNameScript = `script.${string}`;
 export type EntityNameCamera = `camera.${string}`;
 export type EntityNameMediaPlayer = `media_player.${string}`;
+export type EntityNameImage = `image.${string}`;

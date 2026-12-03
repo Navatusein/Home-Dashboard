@@ -1,24 +1,119 @@
 @use "@/shared/styles/variables" as variables;
 
-.cover {
-  height: variables.$control-height-default;
-  width: variables.$control-height-default;
-  flex-shrink: 0;
-  border-radius: variables.$border-radius-circle;
+.card {
+  position: relative;
+  overflow: hidden;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
   background-size: cover;
   background-position: center;
+  filter: blur(24px) brightness(0.45);
+  transform: scale(1.3);
+}
+
+.body {
+  position: relative;
+  height: 100%;
+}
+
+.cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: variables.$border-radius-sm;
+  background-color: var(--color-primary);
+  background-size: cover;
+  background-position: center;
+}
+
+.content {
+  min-width: 0;
 }
 
 .text {
   min-width: 0;
 }
 
-.title {
+.ellipsis {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.button {
-  width: 100%;
+.source {
+  min-width: 0;
+  font-style: italic;
+  opacity: 0.7;
+
+  .source-icon {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.progress {
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--color-primary);
+}
+
+.played {
+  height: 100%;
+  background: var(--color-purple-tint);
+}
+
+.controls {
+  margin-left: -8px;
+}
+
+.control,
+.play {
+  --button-height: 40px;
+  width: 40px;
+  flex-shrink: 0;
+}
+
+.colored {
+  .progress {
+    background: color-mix(in srgb, var(--color-text-primary-dark) 20%, transparent);
+  }
+
+  .played {
+    background: var(--color-primary);
+  }
+
+  .control {
+    --button-color: var(--color-text-primary-dark);
+  }
+}
+
+.blurred {
+  --card-color: var(--color-text-primary-light);
+  --color-text-primary: var(--color-text-primary-light);
+  --color-text-secondary: color-mix(in srgb, var(--color-text-primary-light) 70%, transparent);
+
+  .progress {
+    background: color-mix(in srgb, var(--color-text-primary-light) 20%, transparent);
+  }
+
+  .played {
+    background: var(--color-text-primary-light);
+  }
+
+  .control {
+    --button-color: var(--color-text-primary-light);
+  }
+
+  .play {
+    --button-color: var(--color-text-primary-dark);
+    --button-background-color: var(--color-text-primary-light);
+  }
 }
