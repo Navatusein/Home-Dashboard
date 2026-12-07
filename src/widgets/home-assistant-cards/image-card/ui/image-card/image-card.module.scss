@@ -1,0 +1,16 @@
+@use "@/shared/styles/variables" as variables;
+
+.card {
+  flex-grow: 1;
+  min-height: calc((var(--image-card-min-stack-count) * #{variables.$card-stack-height}) + ((var(--image-card-min-stack-count) - 1) * 8px));
+}
+
+.image {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}

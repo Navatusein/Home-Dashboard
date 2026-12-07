@@ -1,0 +1,30 @@
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.active {
+  fill: none;
+  stroke: var(--color-blue-tint);
+  stroke-width: 4;
+}
+
+// Labels sit on the dark housing in both themes
+.type,
+.remain {
+  text-anchor: middle;
+  fill: var(--color-text-primary-light);
+  stroke: rgba(0, 0, 0, 0.6);
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+
+.type {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.remain {
+  font-size: 20px;
+}

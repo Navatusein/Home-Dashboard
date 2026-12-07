@@ -77,8 +77,8 @@ const ItemVariantsMobile = {
 export default function NavbarChildModal(props: Props) {
   const isMobile = useBreakpoint("sm");
 
-  const items = props.items.filter((item) => ((
-    isMobile && item.hideOnMobile != true) || !isMobile
+  const items = props.items.filter((item) => (
+    isMobile ? item.hideOnMobile != true : item.hideOnDesktop != true
   ));
 
   return (

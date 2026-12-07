@@ -9,7 +9,7 @@ import {
   mdiShoePrint,
   mdiBathtub,
   mdiSilverwareForkKnife,
-  mdiSofa, mdiLightningBolt, mdiTabletDashboard, mdiTools, mdiDesktopTowerMonitor
+  mdiSofa, mdiLightningBolt, mdiTabletDashboard, mdiTools, mdiDesktopTowerMonitor, mdiPrinter3d
 } from "@mdi/js";
 import {HomeAssistantDashboardLayout} from "@/app/layouts/home-assistant-dashboard-layout";
 
@@ -109,6 +109,13 @@ const NavbarCardItems: NavbarCardItem[] = [
     icon: mdiLightningBolt
   },
   {
+    title: "Printer",
+    path: "/home-assistant/printer",
+    color: "blue",
+    icon: mdiPrinter3d,
+    hideOnMobile: true,
+  },
+  {
     title: "Security",
     path: "/home-assistant/security",
     color: "red",
@@ -127,6 +134,13 @@ const NavbarCardItems: NavbarCardItem[] = [
     color: "blue",
     icon: mdiDotsHorizontal,
     children: [
+      {
+        title: "Printer",
+        color: "blue",
+        icon: mdiPrinter3d,
+        path: "/home-assistant/printer",
+        hideOnDesktop: true,
+      },
       {
         title: "Server",
         color: "blue",

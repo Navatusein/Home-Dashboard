@@ -21,7 +21,7 @@ export default function NavbarCard(props: Props) {
   const isVisible = (item: NavbarCardItemChild) => (
     (item.forUsers?.includes(user?.name ?? "default") ?? true) &&
     (item.onlyFromTerminal != true || props.fromTerminal == true) &&
-    ((isMobile && item.hideOnMobile != true) || !isMobile)
+    (isMobile ? item.hideOnMobile != true : item.hideOnDesktop != true)
   );
 
   const items = props.items

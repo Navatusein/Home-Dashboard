@@ -12,6 +12,7 @@ type Props = {
   iconColor?: ColorToken | 'secondary',
   entity: EntityName,
   textTransformer?: TextTransformer,
+  unit?: string,
   onClick?: () => void,
 }
 
@@ -30,7 +31,7 @@ export default function StatusCard(props: Props) {
             {props.title ?? entity.attributes.friendly_name}
           </Typography.Text>
           <Typography.Text bold>
-            {transformer(entity.state)}{entity.attributes.unit_of_measurement}
+            {transformer(entity.state)}{props.unit ?? entity.attributes.unit_of_measurement}
           </Typography.Text>
         </Flex>
       </Flex>

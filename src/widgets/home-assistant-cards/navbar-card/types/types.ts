@@ -5,6 +5,7 @@ export type NavbarCardItem = {
   icon: string;
   color: ColorToken;
   hideOnMobile?: boolean;
+  hideOnDesktop?: boolean;
   path?: string;
   modal?: string;
   children?: NavbarCardItemChild[];

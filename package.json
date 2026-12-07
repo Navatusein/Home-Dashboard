@@ -23,6 +23,7 @@
     "client-only": "^0.0.1",
     "clsx": "^2.1.1",
     "echarts": "^6.1.0",
+    "hls.js": "^1.7.4",
     "js-convert-case": "^4.2.0",
     "leaflet": "^1.9.4",
     "leaflet-defaulticon-compatibility": "^0.1.2",
