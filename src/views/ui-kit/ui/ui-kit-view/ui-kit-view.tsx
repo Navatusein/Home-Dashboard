@@ -18,6 +18,7 @@ import SwitchPart from "../switch-part/switch-part";
 import ChartPart from "../chart-part/chart-part";
 import SegmentedPart from "../segmented-part/segmented-part";
 import InputPart from "../input-part/input-part";
+import ProgressBarPart from "../progress-bar-part/progress-bar-part";
 
 export default function UiKitView() {
   return (
@@ -41,6 +42,7 @@ export default function UiKitView() {
       <ChartPart/>
       <SegmentedPart/>
       <InputPart/>
+      <ProgressBarPart/>
     </Flex>
   )
 }

@@ -58,18 +58,6 @@
   }
 }
 
-.progress {
-  height: 4px;
-  border-radius: 2px;
-  overflow: hidden;
-  background: var(--color-primary);
-}
-
-.played {
-  height: 100%;
-  background: var(--color-purple-tint);
-}
-
 .controls {
   margin-left: -8px;
 }
@@ -83,11 +71,8 @@
 
 .colored {
   .progress {
-    background: color-mix(in srgb, var(--color-text-primary-dark) 20%, transparent);
-  }
-
-  .played {
-    background: var(--color-primary);
+    --progress-bar-track-background: color-mix(in srgb, var(--color-text-primary-dark) 20%, transparent);
+    --progress-bar-color: var(--color-primary);
   }
 
   .control {
@@ -101,11 +86,8 @@
   --color-text-secondary: color-mix(in srgb, var(--color-text-primary-light) 70%, transparent);
 
   .progress {
-    background: color-mix(in srgb, var(--color-text-primary-light) 20%, transparent);
-  }
-
-  .played {
-    background: var(--color-text-primary-light);
+    --progress-bar-track-background: color-mix(in srgb, var(--color-text-primary-light) 20%, transparent);
+    --progress-bar-color: var(--color-text-primary-light);
   }
 
   .control {

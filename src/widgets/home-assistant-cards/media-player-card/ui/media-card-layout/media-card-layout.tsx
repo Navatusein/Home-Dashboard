@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import {Button, Card, Flex, Icon, Typography} from "@/shared/ui-kit";
+import {Button, Card, Flex, Icon, ProgressBar, Typography} from "@/shared/ui-kit";
 import {mdiMusic, mdiPause, mdiPlay, mdiSkipNext, mdiSkipPrevious, mdiSpeaker} from "@mdi/js";
 import styles from "./media-card-layout.module.scss";
 
@@ -53,9 +53,7 @@ export default function MediaCardLayout(props: Props) {
             )}
           </Flex>
           {props.progress != null && (
-            <div className={styles["progress"]}>
-              <div className={styles["played"]} style={{width: `${Math.min(1, props.progress) * 100}%`}}/>
-            </div>
+            <ProgressBar value={props.progress} className={styles["progress"]}/>
           )}
           <Flex gap="xs" align="center" className={styles["controls"]}>
             <Button

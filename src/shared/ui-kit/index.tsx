@@ -18,6 +18,7 @@ import {Switch} from "./switch";
 import {Chart, ChartOption} from "./chart";
 import {Segmented, SegmentedOption} from "./segmented";
 import {Input} from "./input";
+import {ProgressBar} from "./progress-bar";
 
 export {
   BootstrapGrid,
@@ -39,7 +40,8 @@ export {
   Switch,
   Chart,
   Segmented,
-  Input
+  Input,
+  ProgressBar
 };
 
 export type {ChartOption, SegmentedOption};
