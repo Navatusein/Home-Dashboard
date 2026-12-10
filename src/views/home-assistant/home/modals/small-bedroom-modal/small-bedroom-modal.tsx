@@ -46,7 +46,7 @@ export default function SmallBedroomModal() {
           <SegmentHeader icon={mdiThermostat} title="Climate" iconColor="blue"/>
           <Grid columns={1} gap="xs">
             <ClimateCard 
-              climateEntity="climate.small_bedroom_ac"
+              climateEntity="climate.small_bedroom_small_bedroom_ac"
               title="Air Conditioner"
             />
           </Grid>
