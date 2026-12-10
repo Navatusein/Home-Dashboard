@@ -1,10 +1,9 @@
 import {Card, Flex, Icon, RoundedIcon, Typography} from "@/shared/ui-kit";
-import {mdiLightbulb, mdiThermostat} from "@mdi/js";
+import {mdiLightbulb, mdiLightbulbOutline} from "@mdi/js";
 import {usePathname, useRouter} from "next/navigation";
-import ClimateAction from "../climate-action/climate-action";
-import {useState} from "react";
+import LightKey from "../light-key/light-key";
 import styles from "./room-card.module.scss";
-import {EntityNameClimate, EntityNameLight, EntityNameSensor} from "@/shared/types/ha-domains";
+import {EntityNameLight, EntityNameSensor} from "@/shared/types/ha-domains";
 import {isOffState} from "@hakit/core";
 import {useEntity} from "@/shared/hooks/use-entity";
 import {roundTextTransformer} from "@/shared/text-transformers/number-text-transformer";
@@ -15,18 +14,9 @@ type Props = {
   roomIcon: string;
   roomModalPath: string;
   lightEntity: EntityNameLight;
+  leftLightEntity?: EntityNameLight;
+  rightLightEntity?: EntityNameLight;
   temperatureEntity?: EntityNameSensor;
-  climateEntity?: EntityNameClimate;
-}
-
-enum Mods {
-  "light",
-  "climate"
-}
-
-const MODS_ICONS = {
-  0: mdiLightbulb,
-  1: mdiThermostat,
 }
 
 export default function RoomCard(props: Props) {
@@ -36,26 +26,10 @@ export default function RoomCard(props: Props) {
   const lightEntity = useEntity(props.lightEntity);
   const temperatureEntity = useEntity(props.temperatureEntity ?? "unknown");
 
-  const [mode, setMode] = useState<Mods>(Mods.light);
-
   const isLightOn = !isOffState(lightEntity.state);
 
-  const navigateToRoomModal = () => {
-    router.push(`${pathname}?modal=${props.roomModalPath}`);
-  }
-
-  const switchMode = () => {
-    setMode((currentState) => {
-      if (currentState === Mods.climate)
-        return Mods.light;
-
-      return currentState + 1;
-    })
-  }
-
   const gestureBind = useGestures<HTMLDivElement>({
-    onClickAction: () => navigateToRoomModal(),
-    onLongPressAction: () => lightEntity.service.toggle(),
+    onClickAction: () => router.push(`${pathname}?modal=${props.roomModalPath}`),
     moveThreshold: 20
   });
 
@@ -66,11 +40,14 @@ export default function RoomCard(props: Props) {
       color={isLightOn ? "yellow" : "default"}
       {...gestureBind}
     >
-      <Flex>
+      <Flex gap="xs">
         <Flex vertical justify="space-between" className={styles["container"]}>
-          <Flex gap="xxs">
-            <RoundedIcon path={MODS_ICONS[mode]} clickable onClick={switchMode} {...stopGestures}/>
-          </Flex>
+          <RoundedIcon
+            path={isLightOn ? mdiLightbulb : mdiLightbulbOutline}
+            clickable
+            onClick={() => lightEntity.service.toggle()}
+            {...stopGestures}
+          />
           <Flex vertical gap="xxs">
             <Flex align="center" gap="xs">
               <Icon path={props.roomIcon}/>
@@ -87,9 +64,14 @@ export default function RoomCard(props: Props) {
             </Typography.Text>
           </Flex>
         </Flex>
-        <Flex vertical className={styles["action-container"]}>
-          {mode === Mods.climate && (
-            <ClimateAction climateEntity={props.climateEntity ?? "climate."}/>
+        <Flex vertical gap="xxs" className={styles["action-container"]}>
+          {props.leftLightEntity && props.rightLightEntity ? (
+            <>
+              <LightKey entity={props.leftLightEntity} label="L"/>
+              <LightKey entity={props.rightLightEntity} label="R"/>
+            </>
+          ) : (
+            <LightKey entity={props.lightEntity}/>
           )}
         </Flex>
       </Flex>

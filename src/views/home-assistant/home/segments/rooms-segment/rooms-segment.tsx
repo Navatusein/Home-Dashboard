@@ -28,6 +28,8 @@ export default function RoomsSegment() {
           roomIcon={mdiBedKing}
           roomModalPath="large-bedroom"
           lightEntity="light.virtual_large_bedroom_light_master"
+          leftLightEntity="light.virtual_large_bedroom_light_left"
+          rightLightEntity="light.virtual_large_bedroom_light_right"
           temperatureEntity="sensor.large_bedroom_ih_k009_temperature"
         />
         <RoomCard
@@ -35,6 +37,8 @@ export default function RoomsSegment() {
           roomIcon={mdiSofa}
           roomModalPath="living-room"
           lightEntity="light.virtual_living_room_light_master"
+          leftLightEntity="light.virtual_living_room_light_left"
+          rightLightEntity="light.virtual_living_room_light_right"
         />
         <RoomCard
           roomName="Large Corridor"

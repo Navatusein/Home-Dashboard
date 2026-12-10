@@ -1,0 +1,28 @@
+@use "@/shared/styles/variables" as variables;
+@use "@/shared/styles/mixins/clickable" as clickable;
+
+.base {
+  --light-key-background-color: var(--color-primary);
+  --light-key-knob-color: var(--color-secondary);
+
+  flex-grow: 1;
+  padding: variables.$padding-xxs;
+  border-radius: variables.$control-border-radius-sm;
+  color: var(--color-text-primary);
+  background-color: var(--light-key-background-color);
+
+  @include clickable.clickable(var(--light-key-background-color));
+
+  &.on {
+    --light-key-background-color: var(--color-yellow);
+    --light-key-knob-color: var(--color-text-primary-light);
+
+    color: var(--color-text-primary-dark);
+  }
+}
+
+.knob {
+  height: 46px;
+  border-radius: 8px;
+  background-color: var(--light-key-knob-color);
+}
